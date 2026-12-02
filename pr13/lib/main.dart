@@ -9,6 +9,7 @@ import 'features/auth/auth_model.dart';
 import 'app.dart';
 import 'features/settings/settings_model.dart';
 import 'features/users/user_repository.dart';
+import 'features/users/demo/fake_user_repository.dart';
 import 'features/users/users_model.dart';
 
 Future<void> main() async {
@@ -27,7 +28,11 @@ Future<void> main() async {
 
   // Practice 11: API and repository.
   final api = ApiClient.create(store);
-  final UserRepository repository = HttpUserRepository(api);
+  const demoMode = false;
+
+  final UserRepository repository = demoMode
+      ? FakeUserRepository()
+      : HttpUserRepository(api);
 
   runApp(
     MultiProvider(
