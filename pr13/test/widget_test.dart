@@ -29,7 +29,7 @@ void main() {
     final store = SecureStore();
 
     final api = ApiClient.create(store);
-    final repository = UserRepository(api);
+    final repository = HttpUserRepository(api);
 
     await tester.pumpWidget(
       MultiProvider(

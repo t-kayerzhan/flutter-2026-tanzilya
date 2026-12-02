@@ -27,7 +27,7 @@ Future<void> main() async {
 
   // Practice 11: API and repository.
   final api = ApiClient.create(store);
-  final repository = UserRepository(api);
+  final UserRepository repository = HttpUserRepository(api);
 
   runApp(
     MultiProvider(

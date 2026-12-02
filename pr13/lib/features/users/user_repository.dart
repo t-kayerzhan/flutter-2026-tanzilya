@@ -9,8 +9,15 @@ import 'users_result.dart';
 
 export 'users_result.dart';
 
-class UserRepository {
-  UserRepository(this._api, [UsersCache? cache])
+abstract interface class UserRepository {
+  Future<UsersResult> getAll();
+  Future<User> getById(int id);
+  Future<User> create(User draft);
+  void close();
+}
+
+class HttpUserRepository implements UserRepository {
+  HttpUserRepository(this._api, [UsersCache? cache])
     : _cache = cache ?? UsersCache();
 
   final ApiClient _api;
