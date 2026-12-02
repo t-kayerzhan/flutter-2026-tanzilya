@@ -76,3 +76,63 @@ If `origin` already exists, do not call `git remote add` again. Use `git push or
 `ApiClient.create()` encapsulates `http.Client()` so `main.dart` does not import the http package. This keeps `grep -rn 'package:http' lib/` limited to exactly two files, as requested, while main.dart still wires the dependencies. ApiClient holds the actual HTTP client; UserRepository works with response objects internally but never exposes them to UI/models.
 
 This source package was prepared without a Flutter SDK in the creation environment. Run `flutter analyze` and `flutter test` locally and resolve any toolchain-specific diagnostics before submitting.
+### flutter analyze
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  image_picker_ios 0.8.13+15 (0.8.13+16 available)
+  jni 1.1.2 (1.2.1 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  permission_handler_platform_interface 4.4.1 (4.5.0 available)
+  record_use 0.6.0 (1.1.1 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+15 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing pr13...                                               
+No issues found! (ran in 1.2s)
+### dart format .
+Formatted 38 files (0 changed) in 0.05 seconds.
+### flutter test
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  image_picker_ios 0.8.13+15 (0.8.13+16 available)
+  jni 1.1.2 (1.2.1 available)
+  jni_flutter 1.0.4+1 (1.1.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  permission_handler_platform_interface 4.4.1 (4.5.0 available)
+  record_use 0.6.0 (1.1.1 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+15 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/user_test.dart
+00:00 +0: /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/user_test.dart: Geo rejects a numeric latitude
+00:00 +1: /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/user_repository_test.dart: numeric latitude maps to BadResponseException
+00:00 +2: /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/user_repository_test.dart: numeric latitude maps to BadResponseException
+00:00 +3: /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/user_repository_test.dart: numeric latitude maps to BadResponseException
+00:00 +4: /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/user_repository_test.dart: numeric latitude maps to BadResponseException
+00:00 +5: /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/user_repository_test.dart: numeric latitude maps to BadResponseException
+00:00 +6: /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/user_repository_test.dart: HttpUserRepository 404 maps to NotFoundException
+00:00 +7: /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/user_repository_test.dart: HttpUserRepository 500 maps to ServerException
+00:00 +8: /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/users_screen_test.dart: shows the offline view and Retry
+00:00 +9: /Users/tanzilya/StudioProjects/untitled/pr13/test/features/users/users_screen_test.dart: shows the offline view and Retry
+00:00 +10: /Users/tanzilya/StudioProjects/untitled/pr13/test/widget_test.dart: Users screen shows title and new-user action
+00:00 +11: All tests passed!
+### Layer check
