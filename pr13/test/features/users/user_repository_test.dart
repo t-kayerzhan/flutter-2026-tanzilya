@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -8,12 +9,38 @@ import 'package:pr11/core/api/api_exception.dart';
 import 'package:pr11/core/storage/secure_store.dart';
 import 'package:pr11/features/users/user_repository.dart';
 
+import '../../fixtures/user_fixture.dart';
+
 class TestSecureStore extends SecureStore {
   @override
   Future<String?> readToken() async => null;
 }
 
 void main() {
+  test('numeric latitude maps to BadResponseException', () async {
+    final json = jsonDecode(userJson) as Map<String, dynamic>;
+    json['address']['geo']['lat'] = -37.3159;
+
+    final client = MockClient((request) async {
+      return http.Response(jsonEncode([json]), 200);
+    });
+
+    final repository = HttpUserRepository(ApiClient(client, TestSecureStore()));
+
+    addTearDown(repository.close);
+
+    await expectLater(
+      repository.getAll(),
+      throwsA(
+        isA<BadResponseException>().having(
+          (error) => error.detail,
+          'detail',
+          'users: lat is not a String',
+        ),
+      ),
+    );
+  });
+
   group('HttpUserRepository', () {
     test('404 maps to NotFoundException', () async {
       final client = MockClient((request) async {

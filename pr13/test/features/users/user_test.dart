@@ -6,6 +6,12 @@ import 'package:pr11/features/users/user.dart';
 import '../../fixtures/user_fixture.dart';
 
 void main() {
+  test('Geo rejects a numeric latitude', () {
+    final json = <String, dynamic>{'lat': -37.3159, 'lng': '81.1496'};
+
+    expect(() => Geo.fromJson(json), throwsA(isA<TypeError>()));
+  });
+
   group('User.fromJson', () {
     test('parses a valid user', () {
       final json = jsonDecode(userJson) as Map<String, dynamic>;

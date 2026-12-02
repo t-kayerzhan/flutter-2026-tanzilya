@@ -50,9 +50,17 @@ class HttpUserRepository implements UserRepository {
     return _parse<List<User>>(() {
       final raw = _api.decodeResponse(response) as List<dynamic>;
 
-      return raw
-          .map((item) => User.fromJson(item as Map<String, dynamic>))
-          .toList();
+      return raw.map((item) {
+        final json = item as Map<String, dynamic>;
+        final address = json['address'];
+        if (address is Map<String, dynamic>) {
+          final geo = address['geo'];
+          if (geo is Map<String, dynamic> && geo['lat'] is! String) {
+            throw const BadResponseException('users: lat is not a String');
+          }
+        }
+        return User.fromJson(json);
+      }).toList();
     }, 'users');
   }
 
