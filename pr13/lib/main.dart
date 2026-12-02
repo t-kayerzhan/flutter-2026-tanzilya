@@ -6,7 +6,7 @@ import 'core/api/api_client.dart';
 import 'core/storage/secure_store.dart';
 
 import 'features/auth/auth_model.dart';
-import 'features/auth/auth_gate.dart';
+import 'app.dart';
 import 'features/settings/settings_model.dart';
 import 'features/users/user_repository.dart';
 import 'features/users/users_model.dart';
@@ -39,38 +39,4 @@ Future<void> main() async {
       child: const App(),
     ),
   );
-}
-
-class App extends StatelessWidget {
-  const App({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final settings = context.watch<SettingsModel>();
-
-    return MaterialApp(
-      title: 'Practice 12 - Survive a Restart',
-      debugShowCheckedModeBanner: false,
-
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-          brightness: Brightness.light,
-        ),
-        useMaterial3: true,
-      ),
-
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
-
-      themeMode: settings.dark ? ThemeMode.dark : ThemeMode.light,
-
-      home: const AuthGate(),
-    );
-  }
 }
