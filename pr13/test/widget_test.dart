@@ -44,7 +44,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Users — Practice 12'), findsOneWidget);
+    expect(find.text('Users — Practice 13'), findsOneWidget);
 
     expect(find.byIcon(Icons.person_add), findsOneWidget);
 
