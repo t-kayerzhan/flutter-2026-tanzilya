@@ -28,7 +28,7 @@ Future<void> main() async {
 
   // Practice 11: API and repository.
   final api = ApiClient.create(store);
-  final demoMode = false;
+  final demoMode = const String.fromEnvironment('DEMO_MODE') == 'true';
 
   final UserRepository repository = demoMode
       ? FakeUserRepository()
