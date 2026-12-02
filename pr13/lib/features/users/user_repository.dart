@@ -56,6 +56,8 @@ class HttpUserRepository implements UserRepository {
     }, 'users');
   }
 
+  @override
+  @override
   Future<UsersResult> getAll() async {
     try {
       final fresh = await _fetch();
@@ -74,6 +76,8 @@ class HttpUserRepository implements UserRepository {
     }
   }
 
+  @override
+  @override
   Future<User> getById(int id) async {
     final response = await _api.get('/users/$id');
 
@@ -83,6 +87,8 @@ class HttpUserRepository implements UserRepository {
     );
   }
 
+  @override
+  @override
   Future<User> create(User draft) async {
     final body = draft.toJson()..remove('id');
 
@@ -101,6 +107,8 @@ class HttpUserRepository implements UserRepository {
     );
   }
 
+  @override
+  @override
   void close() {
     _api.close();
   }
