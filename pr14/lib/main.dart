@@ -1,3 +1,5 @@
+import 'core/env.dart';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -27,10 +29,9 @@ Future<void> main() async {
   final token = await store.readToken();
 
   // Practice 11: API and repository.
-  final api = ApiClient.create(store);
-  final demoMode = const String.fromEnvironment('DEMO_MODE') == 'true';
+  final api = ApiClient.create(store, host: Env.host);
 
-  final UserRepository repository = demoMode
+  final UserRepository repository = Env.useFakes
       ? FakeUserRepository()
       : HttpUserRepository(api);
 
