@@ -1,4 +1,4 @@
-package com.example.pr11
+package kz.tanzilya.users
 
 import io.flutter.embedding.android.FlutterActivity
 
