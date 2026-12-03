@@ -121,3 +121,27 @@ The first relevant frame identifies the file, line and column of the error.
 A signed release APK is an Android installation file authenticated with a signing key.
 In Practice 14, I configured release signing in android/app/build.gradle.kts.
 The signing key must be protected and retained for future updates.
+
+## Story 1 - A Bug
+
+In Practice 13, I investigated a problem with latitude parsing.
+At first, the empty user list could look like a network problem.
+The stack trace showed a TypeError in Geo.fromJson at geo.dart:7:35.
+The JSON contained a double instead of the expected String.
+I handled the invalid response in the repository and added regression tests.
+Now I check the first relevant stack trace frame and reproduce bugs in tests.
+
+## Story 2 - A Design Decision
+
+In Practice 13, I used a repository interface with constructor injection.
+The alternative was to create the HTTP repository directly inside UsersModel.
+However, this would make the model dependent on a real server.
+With dependency injection, I can use FakeUserRepository for offline tests.
+This makes the application easier to maintain and test.
+
+## Story 3 - What I Would Do Differently
+
+In my next Flutter project, I would create a fake repository before implementing the real API.
+I would also write model tests before connecting the screens to the server.
+This would let me test loading, error, empty and success states earlier.
+It would make debugging easier and reduce repeated manual testing.
