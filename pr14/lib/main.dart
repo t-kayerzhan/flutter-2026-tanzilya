@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'core/env.dart';
 
 import 'package:flutter/material.dart';
@@ -29,7 +31,15 @@ Future<void> main() async {
   final token = await store.readToken();
 
   // Practice 11: API and repository.
-  final api = ApiClient.create(store, host: Env.host);
+  final savedHost = kDebugMode ? await prefs.getString('developerHost') : null;
+
+  final settings = SettingsModel(prefs, dark, city, savedHost);
+
+  final api = ApiClient.create(
+    store,
+    host: Env.host,
+    hostProvider: () => settings.apiHost,
+  );
 
   final UserRepository repository = Env.useFakes
       ? FakeUserRepository()
@@ -38,7 +48,7 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => SettingsModel(prefs, dark, city)),
+        ChangeNotifierProvider(create: (_) => settings),
         ChangeNotifierProvider(create: (_) => AuthModel(store, token)),
         ChangeNotifierProvider(create: (_) => UsersModel(repository)..load()),
       ],

@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import 'developer_host_tile.dart';
 import 'about_screen.dart';
 
 import 'package:flutter/material.dart';
@@ -36,6 +39,7 @@ class SettingsScreen extends StatelessWidget {
           const Divider(),
 
           CityFilterField(settings: settings, cities: cities),
+          if (kDebugMode) const DeveloperHostTile(),
 
           ListTile(
             leading: const Icon(Icons.person),

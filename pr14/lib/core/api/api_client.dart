@@ -14,21 +14,29 @@ class ApiClient {
     this._client,
     this._store, {
     this.host = 'jsonplaceholder.typicode.com',
+    this.hostProvider,
   });
 
   factory ApiClient.create(
     SecureStore store, {
     String host = 'jsonplaceholder.typicode.com',
+    String Function()? hostProvider,
   }) {
-    return ApiClient(http.Client(), store, host: host);
+    return ApiClient(
+      http.Client(),
+      store,
+      host: host,
+      hostProvider: hostProvider,
+    );
   }
 
   final http.Client _client;
   final SecureStore _store;
   final String host;
+  final String Function()? hostProvider;
 
   Uri uri(String path, [Map<String, String>? query]) {
-    return Uri.https(host, path, query);
+    return Uri.https(hostProvider?.call() ?? host, path, query);
   }
 
   Future<Map<String, String>> get headers async {

@@ -1,3 +1,7 @@
+import 'package:provider/provider.dart';
+
+import 'settings_model.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -42,7 +46,10 @@ class AboutScreen extends StatelessWidget {
                 title: Text('Environment'),
                 subtitle: Text(Env.name),
               ),
-              const ListTile(title: Text('API host'), subtitle: Text(Env.host)),
+              ListTile(
+                title: const Text('API host'),
+                subtitle: Text(context.watch<SettingsModel>().apiHost),
+              ),
               ListTile(
                 title: const Text('Licenses'),
                 trailing: const Icon(Icons.chevron_right),

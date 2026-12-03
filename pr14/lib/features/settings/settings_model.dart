@@ -1,3 +1,5 @@
+import '../../core/env.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -7,7 +9,25 @@ class SettingsModel extends ChangeNotifier {
   bool _dark;
   String? _city;
 
-  SettingsModel(this._prefs, this._dark, this._city);
+  String? _developerHost;
+
+  SettingsModel(this._prefs, this._dark, this._city, [this._developerHost]);
+
+  String get apiHost => kDebugMode ? (_developerHost ?? Env.host) : Env.host;
+
+  Future<void> setApiHost(String? value) async {
+    if (!kDebugMode) return;
+
+    _developerHost = value;
+
+    if (value == null) {
+      await _prefs.remove('developerHost');
+    } else {
+      await _prefs.setString('developerHost', value);
+    }
+
+    notifyListeners();
+  }
 
   bool get dark => _dark;
   String? get city => _city;
