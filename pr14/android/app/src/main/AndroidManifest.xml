@@ -26,8 +26,9 @@
         </intent>
     </queries>
 
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Practice 12"
+        android:label="Users"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
 
